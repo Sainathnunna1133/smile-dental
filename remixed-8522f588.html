@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile Dental - Your Perfect Smile Starts Here</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a90e2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .nav-links a:hover {
+            color: #4a90e2;
+            background: rgba(74, 144, 226, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            margin: 2rem auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 3rem 2rem;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #4a90e2;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4a90e2);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Home Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: #4a90e2;
+            margin-bottom: 1rem;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .doctor-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e8f0ff;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .doctor-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .doctor-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: #4a90e2;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .achievements {
+            background: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .achievements h4 {
+            color: #4a90e2;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .achievements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .achievements li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .achievements li::before {
+            content: "🏆";
+            font-size: 1rem;
+        }
+
+        /* AI Chatbot */
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .chat-messages {
+            height: 400px;
+            padding: 1rem;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot-message {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0f0ff 100%);
+            color: #333;
+            border: 1px solid #d0e7ff;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            background: #f8f9ff;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .chat-input:focus {
+            border-color: #4a90e2;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f0f7ff;
+        }
+
+        .quick-question {
+            background: white;
+            border: 2px solid #4a90e2;
+            color: #4a90e2;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .quick-question:hover {
+            background: #4a90e2;
+            color: white;
+        }
+
+        /* User Type Selection Buttons */
+        .user-type-btn:hover {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white !important;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .user-type-btn:hover i,
+        .user-type-btn:hover span {
+            color: white !important;
+        }
+
+        .user-type-btn.selected {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white !important;
+        }
+
+        .user-type-btn.selected i,
+        .user-type-btn.selected span {
+            color: white !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-questions {
+                flex-direction: column;
+            }
+
+            .user-type-selection-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+                Smile Dental
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('registration')">Register</a></li>
+                <li><a onclick="showSection('doctors')">Our Doctors</a></li>
+                <li><a onclick="showSection('chatbot')">AI Assistant</a></li>
+                <li><a onclick="showSection('signin')">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Smile Dental</h1>
+                <p>Where your perfect smile begins with expert care and cutting-edge technology</p>
+                <button class="cta-button" onclick="showSection('registration')">
+                    Book Your Appointment Today
+                </button>
+            </div>
+        </section>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <h2>Why Choose Smile Dental?</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Expert Dentists</h3>
+                    <p>Our team of highly qualified dentists brings years of experience and specialized training to provide you with the best dental care possible.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered Care</h3>
+                    <p>Meet our intelligent AI assistant that provides instant answers to your dental questions, appointment scheduling, and personalized oral health guidance 24/7.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Advanced Technology</h3>
+                    <p>We use the latest dental technology and equipment to ensure precise diagnoses, comfortable treatments, and optimal results.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Gentle Care</h3>
+                    <p>Your comfort is our priority. We provide gentle, pain-free treatments in a relaxing and welcoming environment.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Hours</h3>
+                    <p>We offer convenient scheduling with early morning, evening, and weekend appointments to fit your busy lifestyle.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>Smart Diagnostics</h3>
+                    <p>Our AI-enhanced diagnostic tools help identify potential issues early, creating personalized treatment plans for better oral health outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration" class="section">
+            <h2>Patient Registration</h2>
+            <div class="registration-form">
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    Registration successful! We'll contact you soon to confirm your appointment.
+                </div>
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthDate">Date of Birth *</label>
+                            <input type="date" id="birthDate" name="birthDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter your full address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Preferred Service</label>
+                        <select id="service" name="service">
+                            <option value="">Select Service</option>
+                            <option value="cleaning">Regular Cleaning</option>
+                            <option value="filling">Dental Filling</option>
+                            <option value="crown">Crown & Bridges</option>
+                            <option value="orthodontics">Orthodontics</option>
+                            <option value="whitening">Teeth Whitening</option>
+                            <option value="extraction">Tooth Extraction</option>
+                            <option value="consultation">General Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="concerns">Any Specific Concerns or Medical History</label>
+                        <textarea id="concerns" name="concerns" rows="4" placeholder="Please describe any dental concerns or relevant medical history"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        Register & Book Appointment
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="section">
+            <h2>Meet Our Expert Team</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-name">Dr. Sarah Johnson</div>
+                    <div class="doctor-specialty">Chief Dental Officer & Orthodontist</div>
+                    <p>Dr. Johnson has over 15 years of experience in orthodontics and cosmetic dentistry. She specializes in Invisalign treatments and smile makeovers.</p>
+                    <div class="achievements">
+                        <h4><i class="fas fa-trophy"></i> Achievements</h4>
+                        <ul>
+                            <li>Board Certified Orthodontist</li>
+                            <li>Top 1% Invisalign Provider (2020-2024)</li>
+                            <li>American Dental Association Excellence Award</li>
+                            <li>Published 25+ research papers in dental journals</li>
+                            <li>Featured speaker at International Dental Conference</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="doctor-name">Dr. Michael Chen</div>
+                    <div class="doctor-specialty">Oral Surgeon & Implant Specialist</div>
+                    <p>Dr. Chen is our lead oral surgeon with expertise in dental implants, wisdom tooth extraction, and complex oral surgeries with a focus on patient comfort.</p>
+                    <div class="achievements">
+                        <h4><i class="fas fa-trophy"></i> Achievements</h4>
+                        <ul>
+                            <li>Fellowship in Oral & Maxillofacial Surgery</li>
+                            <li>Performed 2000+ successful implant procedures</li>
+                            <li>International Board of Oral Surgery Certification</li>
+                            <li>Pioneered minimally invasive surgery techniques</li>
+                            <li>Mentor for young dental professionals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="doctor-name">Dr. Emily Rodriguez</div>
+                    <div class="doctor-specialty">Pediatric Dentist & Family Care</div>
+                    <p>Dr. Rodriguez specializes in pediatric dentistry and family dental care. She creates a fun and comfortable environment for children while providing comprehensive care for all ages.</p>
+                    <div class="achievements">
+                        <h4><i class="fas fa-trophy"></i> Achievements</h4>
+                        <ul>
+                            <li>Board Certified Pediatric Dentist</li>
+                            <li>Children's Hospital Dental Department Head</li>
+                            <li>Best Pediatric Dentist Award (3 consecutive years)</li>
+                            <li>Child Psychology Certification</li>
+                            <li>Community Outreach Volunteer (1000+ children treated)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign In Section -->
+        <section id="signin" class="section">
+            <h2>Sign In to Your Account</h2>
+            <div class="registration-form" style="max-width: 500px;">
+                <div id="signinSuccessMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    Welcome back! You have successfully signed in to your account.
+                </div>
+                <div id="signinErrorMessage" class="success-message" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Invalid OTP. Please check the code and try again.
+                </div>
+                <div id="otpSentMessage" class="success-message" style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); display: none;">
+                    <i class="fas fa-mobile-alt"></i>
+                    OTP sent successfully to your mobile number!
+                </div>
+                
+                <!-- User Type Selection -->
+                <div id="userTypeSelection" style="display: block;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-users" style="font-size: 3rem; color: #4a90e2; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #4a90e2; margin-bottom: 0.5rem;">Choose Your Account Type</h3>
+                        <p style="color: #666; font-size: 0.9rem;">Select how you want to sign in</p>
+                    </div>
+                    
+                    <div class="user-type-selection-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                        <button type="button" onclick="selectUserType('patient')" class="user-type-btn" style="padding: 2rem 1rem; border: 2px solid #4a90e2; background: white; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: center;">
+                            <i class="fas fa-user" style="font-size: 2rem; color: #4a90e2; display: block; margin-bottom: 0.5rem;"></i>
+                            <span style="font-weight: 600; color: #4a90e2;">Patient</span>
+                        </button>
+                        
+                        <button type="button" onclick="selectUserType('doctor')" class="user-type-btn" style="padding: 2rem 1rem; border: 2px solid #4a90e2; background: white; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: center;">
+                            <i class="fas fa-user-md" style="font-size: 2rem; color: #4a90e2; display: block; margin-bottom: 0.5rem;"></i>
+                            <span style="font-weight: 600; color: #4a90e2;">Doctor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 1: Mobile Number Entry -->
+                <form id="mobileForm" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem;">
+                            <button type="button" onclick="goBackToUserType()" style="background: #f0f7ff; border: 2px solid #4a90e2; color: #4a90e2; padding: 0.5rem; border-radius: 50%; cursor: pointer;">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div>
+                                <i id="userTypeIcon" class="fas fa-user" style="font-size: 2rem; color: #4a90e2;"></i>
+                                <span id="userTypeLabel" style="margin-left: 10px; font-weight: bold; color: #4a90e2;">Patient</span>
+                            </div>
+                        </div>
+                        <h3 style="color: #4a90e2; margin-bottom: 0.5rem;">Enter Your Mobile Number</h3>
+                        <p style="color: #666; font-size: 0.9rem;">We'll send you an OTP to verify your identity</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobileNumber">Mobile Number *</label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <select id="countryCode" style="width: 80px; padding: 15px; border: 2px solid #e1e8ed; border-radius: 10px; background: white;">
+                                <option value="+91">+91</option>
+                                <option value="+1">+1</option>
+                                <option value="+44">+44</option>
+                                <option value="+65">+65</option>
+                            </select>
+                            <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="Enter 10-digit mobile number" maxlength="10" pattern="[0-9]{10}" required style="flex: 1;">
+                        </div>
+                        <small style="color: #666; font-size: 0.8rem;">Example: 9876543210</small>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send OTP
+                    </button>
+                </form>
+
+                <!-- Step 2: OTP Verification -->
+                <form id="otpForm" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-shield-alt" style="font-size: 3rem; color: #4a90e2; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #4a90e2; margin-bottom: 0.5rem;">Enter OTP</h3>
+                        <p style="color: #666; font-size: 0.9rem;">We've sent a 6-digit OTP to <span id="displayMobile" style="font-weight: bold; color: #4a90e2;"></span></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="otpInput">6-Digit OTP *</label>
+                        <input type="text" id="otpInput" name="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}" required style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <span id="otpTimer" style="color: #4a90e2; font-weight: bold;">2:00</span>
+                            <div style="margin-top: 0.5rem;">
+                                <button type="button" id="resendBtn" onclick="resendOTP()" style="background: none; border: none; color: #4a90e2; text-decoration: underline; cursor: pointer; font-size: 0.9rem;" disabled>
+                                    Resend OTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin: 1rem 0;">
+                        <input type="checkbox" id="rememberDevice" name="rememberDevice" style="width: auto;">
+                        <label for="rememberDevice" style="margin: 0; font-size: 0.9rem;">Remember this device for 30 days</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Verify & Sign In
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <button type="button" onclick="goBackToMobile()" style="background: none; border: none; color: #4a90e2; text-decoration: underline; cursor: pointer; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-left"></i> Change Mobile Number
+                        </button>
+                    </div>
+                </form>
+                
+                <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #e8f0ff;">
+                    <p style="margin-bottom: 1rem; color: #666;">New patient?</p>
+                    <button type="button" onclick="showSection('registration')" style="background: transparent; border: 2px solid #4a90e2; color: #4a90e2; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">
+                        Register Now
+                    </button>
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: #f0f7ff; border-radius: 10px; font-size: 0.9rem;">
+                        <p style="color: #4a90e2; font-weight: bold; margin-bottom: 0.5rem;">For Demo Purpose:</p>
+                        <p style="color: #666; margin: 0;">
+                            <strong>Patient OTP:</strong> 123456<br>
+                            <strong>Doctor OTP:</strong> 789012
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patient Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div style="margin-bottom: 2rem;">
+                <button onclick="signOut()" style="background: #f0f7ff; border: 2px solid #4a90e2; color: #4a90e2; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 600; float: right;">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+                <div style="clear: both;"></div>
+            </div>
+            
+            <h2>Welcome Back, <span id="patientName">Patient</span>!</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #00b894, #55efc4);">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="doctor-name">My Appointments</div>
+                    <div class="doctor-specialty">View & Manage Appointments</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-clock"></i> Upcoming Appointments</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.8rem; background: #f0f7ff; margin: 0.5rem 0; border-radius: 8px;">
+                                <strong>Regular Cleaning</strong><br>
+                                📅 March 15, 2024 at 10:00 AM<br>
+                                👩‍⚕️ Dr. Sarah Johnson
+                            </li>
+                            <li style="padding: 0.8rem; background: #f0f7ff; margin: 0.5rem 0; border-radius: 8px;">
+                                <strong>Orthodontic Follow-up</strong><br>
+                                📅 March 22, 2024 at 2:30 PM<br>
+                                👩‍⚕️ Dr. Sarah Johnson
+                            </li>
+                        </ul>
+                        <button style="background: #4a90e2; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            Book New Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #e17055, #fdcb6e);">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="doctor-name">Medical Records</div>
+                    <div class="doctor-specialty">Treatment History & Records</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-history"></i> Recent Treatments</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>✅ Dental Cleaning - Feb 15, 2024</li>
+                            <li>✅ Cavity Filling - Jan 10, 2024</li>
+                            <li>✅ X-Ray Examination - Jan 10, 2024</li>
+                        </ul>
+                        <button style="background: #e17055; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            View Full History
+                        </button>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="doctor-name">Billing & Insurance</div>
+                    <div class="doctor-specialty">Payment & Coverage Information</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-dollar-sign"></i> Account Summary</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>💳 Outstanding Balance: $0.00</li>
+                            <li>📋 Insurance: Delta Dental PPO</li>
+                            <li>📊 Annual Benefits Used: 45%</li>
+                        </ul>
+                        <button style="background: #6c5ce7; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            Make Payment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #fd79a8, #e84393);">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <div class="doctor-name">Account Settings</div>
+                    <div class="doctor-specialty">Manage Your Profile</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-cog"></i> Quick Actions</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>👤 Update Personal Information</li>
+                            <li>📧 Change Email/Password</li>
+                            <li>🔔 Notification Preferences</li>
+                            <li>📱 Communication Settings</li>
+                        </ul>
+                        <button style="background: #e84393; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            Edit Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Dashboard Section -->
+        <section id="doctorDashboard" class="section">
+            <div style="margin-bottom: 2rem;">
+                <button onclick="signOut()" style="background: #f0f7ff; border: 2px solid #4a90e2; color: #4a90e2; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 600; float: right;">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+                <div style="clear: both;"></div>
+            </div>
+            
+            <h2>Welcome Dr. <span id="doctorName">Doctor</span>!</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #74b9ff, #0984e3);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="doctor-name">Today's Schedule</div>
+                    <div class="doctor-specialty">Patient Appointments</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-clock"></i> Appointments Today</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.8rem; background: #f0f7ff; margin: 0.5rem 0; border-radius: 8px;">
+                                <strong>Sarah Miller - Cleaning</strong><br>
+                                ⏰ 9:00 AM - 9:30 AM<br>
+                                📞 +91-9876543210
+                            </li>
+                            <li style="padding: 0.8rem; background: #f0f7ff; margin: 0.5rem 0; border-radius: 8px;">
+                                <strong>John Smith - Root Canal</strong><br>
+                                ⏰ 10:00 AM - 11:30 AM<br>
+                                📞 +91-9876543211
+                            </li>
+                        </ul>
+                        <button style="background: #0984e3; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            View Full Schedule
+                        </button>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-avatar" style="background: linear-gradient(135deg, #00b894, #55efc4);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="doctor-name">Patient Management</div>
+                    <div class="doctor-specialty">Patient Records & History</div>
+                    <div class="achievements">
+                        <h4><i class="fas fa-chart-line"></i> Today's Stats</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>👥 Total Patients Today: 8</li>
+                            <li>✅ Completed: 3</li>
+                            <li>⏳ Upcoming: 5</li>
+                        </ul>
+                        <button style="background: #00b894; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 1rem; width: 100%;">
+                            Manage Patients
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chatbot Section -->
+        <section id="chatbot" class="section">
+            <h2>AI Dental Assistant</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3><i class="fas fa-robot"></i> DentalBot - Your 24/7 Assistant</h3>
+                    <p>Ask me anything about dental health, our services, or general questions!</p>
+                </div>
+                <div class="quick-questions">
+                    <div class="quick-question" onclick="askQuestion('What services do you offer?')">What services do you offer?</div>
+                    <div class="quick-question" onclick="askQuestion('How often should I visit the dentist?')">How often should I visit?</div>
+                    <div class="quick-question" onclick="askQuestion('Do you accept insurance?')">Insurance coverage?</div>
+                    <div class="quick-question" onclick="askQuestion('What are your working hours?')">Working hours?</div>
+                    <div class="quick-question" onclick="askQuestion('How to maintain good oral hygiene?')">Oral hygiene tips</div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <strong>DentalBot:</strong> Hello! I'm your AI dental assistant. I'm here to help answer your questions about dental health, our services, appointments, and more. How can I assist you today? 😊
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="userInput" placeholder="Type your question here..." 
+                           onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Global variables for OTP system
+        let otpTimer;
+        let otpTimeLeft = 120;
+        let currentMobileNumber = '';
+        let selectedUserType = '';
+
+        // Select user type
+        function selectUserType(type) {
+            selectedUserType = type;
+            
+            if (type === 'patient') {
+                document.getElementById('userTypeIcon').className = 'fas fa-user';
+                document.getElementById('userTypeLabel').textContent = 'Patient Sign In';
+            } else {
+                document.getElementById('userTypeIcon').className = 'fas fa-user-md';
+                document.getElementById('userTypeLabel').textContent = 'Doctor Sign In';
+            }
+            
+            document.getElementById('userTypeSelection').style.display = 'none';
+            document.getElementById('mobileForm').style.display = 'block';
+            document.getElementById('mobileNumber').focus();
+        }
+
+        function goBackToUserType() {
+            document.getElementById('userTypeSelection').style.display = 'block';
+            document.getElementById('mobileForm').style.display = 'none';
+            document.getElementById('otpForm').style.display = 'none';
+            document.getElementById('mobileForm').reset();
+            document.getElementById('signinErrorMessage').style.display = 'none';
+            clearInterval(otpTimer);
+        }
+
+        function handleMobileSubmit(e) {
+            e.preventDefault();
+            
+            const countryCode = document.getElementById('countryCode').value;
+            const mobileNumber = document.getElementById('mobileNumber').value;
+            
+            if (!mobileNumber || mobileNumber.length !== 10 || !/^[0-9]{10}$/.test(mobileNumber)) {
+                showSignInError('Please enter a valid 10-digit mobile number.');
+                return;
+            }
+            
+            currentMobileNumber = countryCode + mobileNumber;
+            sendOTP(currentMobileNumber);
+        }
+
+        function sendOTP(mobileNumber) {
+            document.getElementById('otpSentMessage').style.display = 'block';
+            document.getElementById('signinErrorMessage').style.display = 'none';
+            
+            setTimeout(() => {
+                document.getElementById('mobileForm').style.display = 'none';
+                document.getElementById('otpForm').style.display = 'block';
+                document.getElementById('otpSentMessage').style.display = 'none';
+                
+                const displayNumber = mobileNumber.slice(0, 3) + 'XXXX' + mobileNumber.slice(-2);
+                document.getElementById('displayMobile').textContent = displayNumber;
+                
+                startOTPTimer();
+                document.getElementById('otpInput').focus();
+            }, 2000);
+        }
+
+        function startOTPTimer() {
+            otpTimeLeft = 120;
+            document.getElementById('resendBtn').disabled = true;
+            
+            otpTimer = setInterval(() => {
+                const minutes = Math.floor(otpTimeLeft / 60);
+                const seconds = otpTimeLeft % 60;
+                document.getElementById('otpTimer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (otpTimeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    document.getElementById('otpTimer').textContent = 'Expired';
+                    document.getElementById('resendBtn').disabled = false;
+                    document.getElementById('resendBtn').style.color = '#e74c3c';
+                    document.getElementById('resendBtn').textContent = 'OTP Expired - Resend';
+                }
+                
+                otpTimeLeft--;
+            }, 1000);
+        }
+
+        function handleOTPVerification(e) {
+            e.preventDefault();
+            
+            const otpInput = document.getElementById('otpInput').value;
+            
+            if (!otpInput || otpInput.length !== 6 || !/^[0-9]{6}$/.test(otpInput)) {
+                showSignInError('Please enter a valid 6-digit OTP.');
+                return;
+            }
+            
+            let isValidOTP = false;
+            let userData = {};
+            
+            if (selectedUserType === 'patient' && otpInput === '123456') {
+                isValidOTP = true;
+                userData = {
+                    mobile: currentMobileNumber,
+                    name: `Patient ${currentMobileNumber.slice(-4)}`,
+                    type: 'patient',
+                    signedIn: true,
+                    signInTime: new Date().toISOString()
+                };
+            } else if (selectedUserType === 'doctor' && otpInput === '789012') {
+                isValidOTP = true;
+                userData = {
+                    mobile: currentMobileNumber,
+                    name: `Dr. ${getDoctorName(currentMobileNumber)}`,
+                    type: 'doctor',
+                    signedIn: true,
+                    signInTime: new Date().toISOString()
+                };
+            }
+            
+            if (isValidOTP) {
+                clearInterval(otpTimer);
+                window.currentUser = userData;
+                
+                if (userData.type === 'patient') {
+                    document.getElementById('patientName').textContent = userData.name;
+                } else {
+                    document.getElementById('doctorName').textContent = userData.name.replace('Dr. ', '');
+                }
+                
+                document.getElementById('signinSuccessMessage').style.display = 'block';
+                document.getElementById('signinErrorMessage').style.display = 'none';
+                
+                setTimeout(() => {
+                    document.getElementById('signinSuccessMessage').style.display = 'none';
+                    if (userData.type === 'patient') {
+                        showSection('dashboard');
+                    } else {
+                        showSection('doctorDashboard');
+                    }
+                    resetSignInForms();
+                }, 2000);
+                
+            } else {
+                const expectedOTP = selectedUserType === 'patient' ? '123456' : '789012';
+                showSignInError(`Invalid OTP. Please try again. (${selectedUserType} OTP: ${expectedOTP})`);
+                document.getElementById('otpInput').value = '';
+            }
+        }
+
+        function getDoctorName(mobile) {
+            const doctorNames = ['Sarah Johnson', 'Michael Chen', 'Emily Rodriguez', 'David Kumar', 'Lisa Wang'];
+            const index = parseInt(mobile.slice(-1)) % doctorNames.length;
+            return doctorNames[index];
+        }
+
+        function resendOTP() {
+            if (currentMobileNumber) {
+                sendOTP(currentMobileNumber);
+                document.getElementById('otpInput').value = '';
+                document.getElementById('resendBtn').textContent = 'Resend OTP';
+                document.getElementById('resendBtn').style.color = '#4a90e2';
+            }
+        }
+
+        function goBackToMobile() {
+            clearInterval(otpTimer);
+            document.getElementById('mobileForm').style.display = 'block';
+            document.getElementById('otpForm').style.display = 'none';
+            document.getElementById('otpInput').value = '';
+            document.getElementById('signinErrorMessage').style.display = 'none';
+        }
+
+        function resetSignInForms() {
+            document.getElementById('userTypeSelection').style.display = 'block';
+            document.getElementById('mobileForm').style.display = 'none';
+            document.getElementById('otpForm').style.display = 'none';
+            document.getElementById('mobileForm').reset();
+            document.getElementById('otpForm').reset();
+            document.getElementById('signinErrorMessage').style.display = 'none';
+            document.getElementById('otpSentMessage').style.display = 'none';
+            selectedUserType = '';
+            clearInterval(otpTimer);
+        }
+
+        function signOut() {
+            window.currentUser = null;
+            document.getElementById('patientName').textContent = 'Patient';
+            document.getElementById('doctorName').textContent = 'Doctor';
+            resetSignInForms();
+            alert('You have been successfully signed out.');
+            showSection('home');
+        }
+
+        function showSignInError(message) {
+            const errorDiv = document.getElementById('signinErrorMessage');
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + message;
+            errorDiv.style.display = 'block';
+            document.getElementById('signinSuccessMessage').style.display = 'none';
+            document.getElementById('otpSentMessage').style.display = 'none';
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            
+            const regForm = document.getElementById('registrationForm');
+            if (regForm) {
+                regForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const data = {};
+                    for (let [key, value] of formData.entries()) {
+                        data[key] = value;
+                    }
+                    
+                    if (!data.firstName || !data.lastName || !data.email || !data.phone || !data.birthDate) {
+                        alert('Please fill in all required fields.');
+                        return;
+                    }
+                    
+                    document.getElementById('successMessage').style.display = 'block';
+                    this.reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                });
+            }
+
+            const mobileForm = document.getElementById('mobileForm');
+            if (mobileForm) {
+                mobileForm.addEventListener('submit', handleMobileSubmit);
+            }
+
+            const otpForm = document.getElementById('otpForm');
+            if (otpForm) {
+                otpForm.addEventListener('submit', handleOTPVerification);
+            }
+
+            const mobileInput = document.getElementById('mobileNumber');
+            if (mobileInput) {
+                mobileInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            }
+
+            const otpInput = document.getElementById('otpInput');
+            if (otpInput) {
+                otpInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            }
+        });
+
+        // Chatbot functionality
+        const chatResponses = {
+            'what services do you offer?': 'We offer comprehensive dental services including: Regular cleanings, Fillings, Crowns & bridges, Orthodontics, Teeth whitening, Extractions, Oral surgery, Pediatric dentistry, and Emergency care.',
+            'how often should i visit the dentist?': 'We recommend visits every 6 months for regular checkups and cleanings. Some patients may need more frequent visits based on their oral health needs.',
+            'do you accept insurance?': 'Yes! We accept most major dental insurance plans including Delta Dental, Cigna, Aetna, and MetLife. We also offer flexible payment plans.',
+            'what are your working hours?': 'Monday-Thursday: 8:00 AM - 6:00 PM, Friday: 8:00 AM - 4:00 PM, Saturday: 9:00 AM - 2:00 PM. Emergency appointments available.',
+            'how to maintain good oral hygiene?': 'Brush twice daily with fluoride toothpaste, floss daily, use mouthwash, limit sugary foods, don\'t smoke, replace toothbrush every 3-4 months, and visit us regularly!',
+            'default': 'Thank you for your question! For specific medical advice, please schedule an appointment with one of our dentists. Call us at (555) 123-SMILE.'
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addMessage(message, 'user');
+            input.value = '';
+            
+            setTimeout(() => {
+                const response = generateResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function askQuestion(question) {
+            document.getElementById('userInput').value = question;
+            sendMessage();
+        }
+
+        function addMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `<strong>You:</strong> ${message}`;
+            } else {
+                messageDiv.innerHTML = `<strong>DentalBot:</strong> ${message}`;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            for (let keyword in chatResponses) {
+                if (keyword !== 'default' && lowerMessage.includes(keyword)) {
+                    return chatResponses[keyword];
+                }
+            }
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return 'Hello! Welcome to Smile Dental. How can I help you today?';
+            }
+            
+            if (lowerMessage.includes('thank')) {
+                return 'You\'re welcome! Don\'t forget to schedule your regular dental checkup. Is there anything else you\'d like to know?';
+            }
+            
+            return chatResponses.default;
+        }
+    </script>
+</body>
+</html>
